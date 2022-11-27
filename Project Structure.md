@@ -1,5 +1,3 @@
-# Project Structure
-
 The project is organized similar to a monorepo - in that all the code is within one large repository.
 The project has the following folder structure:
 
@@ -36,7 +34,7 @@ unite
     | utils                        -- Utility Definitions
 ```
 
-## `schema.prisma`
+# `schema.prisma`
 
 This file represents the entire database.
 Prisma is an ORM for Node.js, which Next runs on.
@@ -44,7 +42,7 @@ The folder in the same directory - Migrations - represents the needed SQL to run
 
 <!-- TODO: Insert Model Picture Here -->
 
-## Features
+# Features
 
 Features is an incredibly important directory.
 Within it lies all the code related to features of Unite, such as:
@@ -69,7 +67,7 @@ Each of these is set up with the following structure:
 Each Feature should have a `index.ts` file, which should export all the allowed parts of this feature.
 In this way we can view the `index.ts` as the interface specification for the feature.
 
-## Pages
+# Pages
 
 Pages is a Next convention used for file-based routing.
 The current structure is a directory for all things related to a specific view.
@@ -84,7 +82,7 @@ The needed pages for each directory depend on what each view needs to see.
 For example, Calling Entities can create placement request, so there is a page for doing that.
 However, candidates cannot, so there is no page for them to interact with this.
 
-## Layouts
+# Layouts
 
 These represent common layouts for each view in the pages directory.
 As of now, there is one for:
@@ -116,12 +114,12 @@ export function HomeLayout({ children }: HomeLayoutProps) {
 }
 ```
 
-## Hooks
+# Hooks
 
 This directory is for application-wide React Hooks.
 For more details on hooks check other [documentation](https://reactjs.org/docs/hooks-intro.html).
 
-## Lib
+# Lib
 
 This directory contains library code.
 The difference between this compared to Services and Utils is the purpose.
@@ -130,13 +128,13 @@ Utils is for small code that is used across the project.
 Lib is for custom code that is larger than just a simple function.
 For example, there currently resides a notify method that wraps async functions.
 
-## Server
+# Server
 
 This directory contains all the tRPC code used for endpoints in the application.
 As of now the layout is closer to that of a REST API, as that is where my experience lies before this.
 The structure of each router is explained in the API section.
 
-## Types
+# Types
 
 This file is used for global file declarations, that is `.d.ts` files.
 The current file in there add the OAuth ID as part of what NextAuth returns.

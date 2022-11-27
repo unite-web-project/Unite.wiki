@@ -1,6 +1,4 @@
-# API
-
-## tRPC
+# tRPC
 
 The API is implemented in [tRPC](https://trpc.io).
 tRPC stands for: "Typesafe Remote Procedure Call".
@@ -10,13 +8,13 @@ If you are unfamiliar with type safety, or why it matters so much to me.
 I would encourage you to do some research into it.
 Type safety is incredibly important in large-scale applications.
 
-## Zod
+# Zod
 
 [Zod](https://zod.dev) is a type validation library for Typescript.
 It provides runtime validation and integrates incredibly well with tRPC.
 The API for Zod is pretty easy to understand, and the documentation is quite thorough.
 
-## Example Routing
+# Example Routing
 
 ```ts
 import { z } from "zod";
@@ -47,13 +45,13 @@ In the example above, we can note that a procedure has some methods on it, notab
 
 Each of these correspond to an important action for our procedures.
 
-### `.input`
+## `.input`
 
 This method is used to define the parameters of the route.
 All of these are defined in terms of Zod object, as they provide runtime type safety and strong types during development.
 An `.input` must be followed by either a `.query` or `.mutation` after it, as it acts the collection of _inputs_ to that operation.
 
-### `.query`
+## `.query`
 
 This is operation for something that represents the HTTP `GET` call.
 These are operations that return data.
@@ -64,14 +62,14 @@ Notice that the function takes two parameters, `ctx` and `input`.
 
 Often times a query is simply a call to the Prisma ORM to get something from the database.
 
-### `.mutation`
+## `.mutation`
 
 This operation is for mutating data, that is: inserting, updating, deleting.
 This separation from querying is important from a semantic point as it makes the intention clearer, but also syntatically as it does different things from a query.
 
 `.mutation` take the same inputs as `.query`, and can return something too, but its explicit goal is not to query data.
 
-## Working with on the Frontend
+# Working with on the Frontend
 
 tRPC wraps React Query, a powerful library for calling the api.
 An example invocation is:
@@ -84,7 +82,7 @@ const { data: placementRequests } =
 
 To learn more about how querying works, I would recommend reading tRPC's documentation on querying.
 
-## The Router Itself
+# The Router Itself
 
 The main router is created in the `server/_app.ts`.
 Here all the sub routers are merged into one large one, and the type of it is declared as well.
